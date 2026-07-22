@@ -1,4 +1,4 @@
-import 'package:currency_formatter/currency_formatter.dart';
+import 'package:greelogix_currency_formatter/greelogix_currency_formatter.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 

@@ -1,6 +1,6 @@
 ## 1.0.0
 
-* Initial release of `currency_formatter`.
+* Initial release of `greelogix_currency_formatter`.
 * Added `CurrencyFormatter.format()` for locale-aware currency formatting.
 * Added `CurrencyFormatter.formatCompact()` for compact notation (`$1.2K`, `€3.5M`).
 * Added `CurrencyFormatter.parse()` to convert formatted strings back to numbers.

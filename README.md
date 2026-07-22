@@ -16,10 +16,10 @@ Add to your `pubspec.yaml`:
 
 ```yaml
 dependencies:
-  currency_formatter:
+  greelogix_currency_formatter:
     path: ../currency_formatter   # local path
     # or from pub.dev when published:
-    # currency_formatter: ^1.0.0
+    # greelogix_currency_formatter: ^1.0.0
 ```
 
 Then run:
@@ -33,7 +33,7 @@ flutter pub get
 ### Basic formatting
 
 ```dart
-import 'package:currency_formatter/currency_formatter.dart';
+import 'package:greelogix_currency_formatter/greelogix_currency_formatter.dart';
 
 void main() {
   print(CurrencyFormatter.format(1234.56));

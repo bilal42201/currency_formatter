@@ -31,7 +31,7 @@ dependencies:
   flutter:
     sdk: flutter
   cupertino_icons: ^1.0.8
-  currency_formatter:
+  greelogix_currency_formatter:
     path: ../
 
 dev_dependencies:
