@@ -1,0 +1,21 @@
+name: currency_formatter
+description: A lightweight Flutter package for formatting, parsing, and compact-display of currency values with locale and symbol support.
+version: 1.0.0
+homepage: https://github.com/your-org/currency_formatter
+repository: https://github.com/your-org/currency_formatter
+
+environment:
+  sdk: ^3.12.2
+  flutter: ">=1.17.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  intl: ^0.20.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
