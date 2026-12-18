@@ -33,9 +33,10 @@ class CurrencyCompactFormatter {
     for (final threshold in _thresholds) {
       if (absolute >= threshold.divisor) {
         final compactValue = absolute / threshold.divisor;
-        final formattedNumber = compactValue
-            .toStringAsFixed(fractionDigits)
-            .replaceAll(RegExp(r'\.?0+$'), '');
+        final fixed = compactValue.toStringAsFixed(fractionDigits);
+        final formattedNumber = fixed.contains('.')
+            ? fixed.replaceAll(RegExp(r'\.?0+$'), '')
+            : fixed;
         final compactAmount = '$formattedNumber${threshold.suffix}';
         return _applySymbol(compactAmount, isNegative, options);
       }

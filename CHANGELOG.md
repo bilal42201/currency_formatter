@@ -1,3 +1,8 @@
+## Unreleased
+
+* Expand K, M, B and T suffixes when parsing compact output.
+* Preserve integer zeros when formatting compact amounts with zero fractional digits.
+
 ## 1.0.0
 
 * Initial release of `greelogix_currency_formatter`.

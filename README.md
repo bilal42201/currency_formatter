@@ -64,6 +64,8 @@ print(CurrencyFormatter.formatCompact(3500, options: CurrencyFormatOptions(
 
 ```dart
 final amount = CurrencyFormatter.parse(r'$1,234.56');
+// Compact output is rounded. Parsing recovers the displayed amount.
+final compact = CurrencyFormatter.parse(r'$1.2M'); // 1200000
 print(amount); // => 1234.56
 ```
 
