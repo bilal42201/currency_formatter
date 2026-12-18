@@ -1,5 +1,6 @@
 ## Unreleased
 
+* Preserve fractional digits and locale-specific decimal separators when grouping is disabled.
 * Expand K, M, B and T suffixes when parsing compact output.
 * Preserve integer zeros when formatting compact amounts with zero fractional digits.
 

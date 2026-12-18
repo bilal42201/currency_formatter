@@ -3,6 +3,31 @@ import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   group('CurrencyFormatter.format', () {
+    test('disabling grouping keeps three fractional digits intact', () {
+      const options = CurrencyFormatOptions(
+        groupingEnabled: false,
+        decimalDigits: 3,
+      );
+      expect(
+        CurrencyFormatter.format(1234.567, options: options),
+        r'$1234.567',
+      );
+      expect(
+        CurrencyFormatter.format(
+          1234.567,
+          options: options.copyWith(locale: 'de_DE', symbol: 'EUR'),
+        ),
+        'EUR1234,567',
+      );
+      expect(
+        CurrencyFormatter.format(
+          1234.567,
+          options: options.copyWith(locale: 'fr_FR'),
+        ),
+        contains('1234,567'),
+      );
+    });
+
     test('formats USD with default options', () {
       expect(CurrencyFormatter.format(1234.56), r'$1,234.56');
     });
@@ -77,7 +102,10 @@ void main() {
 
   group('CurrencyFormatter.formatCompact', () {
     test('zero fractional digits keep trailing integer zeros', () {
-      expect(CurrencyFormatter.formatCompact(10000, fractionDigits: 0), r'$10K');
+      expect(
+        CurrencyFormatter.formatCompact(10000, fractionDigits: 0),
+        r'$10K',
+      );
       expect(
         CurrencyFormatter.formatCompact(-100000000, fractionDigits: 0),
         r'-$100M',
@@ -85,38 +113,23 @@ void main() {
     });
 
     test('formats thousands', () {
-      expect(
-        CurrencyFormatter.formatCompact(1500),
-        r'$1.5K',
-      );
+      expect(CurrencyFormatter.formatCompact(1500), r'$1.5K');
     });
 
     test('formats millions', () {
-      expect(
-        CurrencyFormatter.formatCompact(2500000),
-        r'$2.5M',
-      );
+      expect(CurrencyFormatter.formatCompact(2500000), r'$2.5M');
     });
 
     test('formats billions', () {
-      expect(
-        CurrencyFormatter.formatCompact(1200000000),
-        r'$1.2B',
-      );
+      expect(CurrencyFormatter.formatCompact(1200000000), r'$1.2B');
     });
 
     test('formats values below 1000 without suffix', () {
-      expect(
-        CurrencyFormatter.formatCompact(999),
-        r'$999.00',
-      );
+      expect(CurrencyFormatter.formatCompact(999), r'$999.00');
     });
 
     test('formats negative compact values', () {
-      expect(
-        CurrencyFormatter.formatCompact(-3500),
-        r'-$3.5K',
-      );
+      expect(CurrencyFormatter.formatCompact(-3500), r'-$3.5K');
     });
   });
 
@@ -139,17 +152,11 @@ void main() {
     });
 
     test('parses USD formatted string', () {
-      expect(
-        CurrencyFormatter.parse(r'$1,234.56'),
-        1234.56,
-      );
+      expect(CurrencyFormatter.parse(r'$1,234.56'), 1234.56);
     });
 
     test('parses negative values', () {
-      expect(
-        CurrencyFormatter.parse(r'-$50.25'),
-        -50.25,
-      );
+      expect(CurrencyFormatter.parse(r'-$50.25'), -50.25);
     });
 
     test('parses values without symbol', () {
