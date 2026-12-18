@@ -76,6 +76,14 @@ void main() {
   });
 
   group('CurrencyFormatter.formatCompact', () {
+    test('zero fractional digits keep trailing integer zeros', () {
+      expect(CurrencyFormatter.formatCompact(10000, fractionDigits: 0), r'$10K');
+      expect(
+        CurrencyFormatter.formatCompact(-100000000, fractionDigits: 0),
+        r'-$100M',
+      );
+    });
+
     test('formats thousands', () {
       expect(
         CurrencyFormatter.formatCompact(1500),
@@ -113,6 +121,23 @@ void main() {
   });
 
   group('CurrencyFormatter.parse', () {
+    test('expands compact suffixes to the displayed amount', () {
+      expect(CurrencyFormatter.parse(r'$1.2M'), 1200000);
+      expect(CurrencyFormatter.parse(r'-$10K'), -10000);
+      expect(CurrencyFormatter.parse('2.5B'), 2500000000);
+      expect(CurrencyFormatter.parse('(3T)'), -3000000000000);
+    });
+
+    test('distinguishes a trailing currency symbol from a compact suffix', () {
+      const options = CurrencyFormatOptions(
+        currencyCode: 'MYR',
+        symbolOnLeft: false,
+      );
+      expect(CurrencyFormatter.parse('12RM', options: options), 12);
+      final value = CurrencyFormatter.formatCompact(2500000, options: options);
+      expect(CurrencyFormatter.parse(value, options: options), 2500000);
+    });
+
     test('parses USD formatted string', () {
       expect(
         CurrencyFormatter.parse(r'$1,234.56'),
