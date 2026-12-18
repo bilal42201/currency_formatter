@@ -40,17 +40,11 @@ class CurrencyFormatter {
       decimalDigits: options.decimalDigits,
     );
 
+    if (!options.groupingEnabled) formatter.turnOffGrouping();
     var formatted = formatter.format(value);
 
     if (options.showPlusSign && value > 0) {
       formatted = '+$formatted';
-    }
-
-    if (!options.groupingEnabled) {
-      formatted = formatted.replaceAll(
-        RegExp(r'(?<=\d)[,\.](?=\d{3}(?:[,\.]|\D|$))'),
-        '',
-      );
     }
 
     return formatted;
@@ -98,14 +92,8 @@ class CurrencyFormatter {
     numberFormatter.minimumFractionDigits = options.decimalDigits;
     numberFormatter.maximumFractionDigits = options.decimalDigits;
 
-    var formattedNumber = numberFormatter.format(value.abs());
-
-    if (!options.groupingEnabled) {
-      formattedNumber = formattedNumber.replaceAll(
-        RegExp(r'(?<=\d)[,\.](?=\d{3}(?:[,\.]|\D|$))'),
-        '',
-      );
-    }
+    if (!options.groupingEnabled) numberFormatter.turnOffGrouping();
+    final formattedNumber = numberFormatter.format(value.abs());
 
     final prefix = value < 0
         ? '-'

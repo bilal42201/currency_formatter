@@ -3,6 +3,28 @@ import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   group('CurrencyFormatter.format', () {
+    test('disabling grouping keeps three fractional digits intact', () {
+      const options = CurrencyFormatOptions(
+        groupingEnabled: false,
+        decimalDigits: 3,
+      );
+      expect(CurrencyFormatter.format(1234.567, options: options), r'$1234.567');
+      expect(
+        CurrencyFormatter.format(
+          1234.567,
+          options: options.copyWith(locale: 'de_DE', symbol: 'EUR'),
+        ),
+        'EUR1234,567',
+      );
+      expect(
+        CurrencyFormatter.format(
+          1234.567,
+          options: options.copyWith(locale: 'fr_FR'),
+        ),
+        contains('1234,567'),
+      );
+    });
+
     test('formats USD with default options', () {
       expect(CurrencyFormatter.format(1234.56), r'$1,234.56');
     });
