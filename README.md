@@ -16,10 +16,7 @@ Add to your `pubspec.yaml`:
 
 ```yaml
 dependencies:
-  greelogix_currency_formatter:
-    path: ../currency_formatter   # local path
-    # or from pub.dev when published:
-    # greelogix_currency_formatter: ^1.0.0
+  greelogix_currency_formatter: ^1.0.2
 ```
 
 Then run:

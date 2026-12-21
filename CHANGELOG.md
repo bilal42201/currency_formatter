@@ -1,3 +1,7 @@
+## 1.0.2
+
+- Apply Dart formatting and document how parsing compact amounts handles rounding.
+
 ## 1.0.1
 
 * Preserve fractional digits and locale-specific decimal separators when grouping is disabled.
