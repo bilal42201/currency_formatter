@@ -58,9 +58,7 @@ class CurrencyCompactFormatter {
     bool isNegative,
     CurrencyFormatOptions options,
   ) {
-    final prefix = isNegative
-        ? '-'
-        : (options.showPlusSign ? '+' : '');
+    final prefix = isNegative ? '-' : (options.showPlusSign ? '+' : '');
     final symbol = options.useSymbol
         ? (options.symbol ?? CurrencySymbols.symbolFor(options.currencyCode))
         : '';
