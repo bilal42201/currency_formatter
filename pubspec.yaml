@@ -1,6 +1,6 @@
 name: greelogix_currency_formatter
 description: A lightweight Flutter package for formatting, parsing, and compact-display of currency values with locale and symbol support.
-version: 1.0.0
+version: 1.0.1
 homepage: https://github.com/greelogix/currency_formatter
 repository: https://github.com/greelogix/currency_formatter
 

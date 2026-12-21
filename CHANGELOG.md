@@ -1,4 +1,4 @@
-## Unreleased
+## 1.0.1
 
 * Preserve fractional digits and locale-specific decimal separators when grouping is disabled.
 * Expand K, M, B and T suffixes when parsing compact output.
