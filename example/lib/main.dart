@@ -31,18 +31,25 @@ class CurrencyFormatterExampleApp extends StatelessWidget {
         scaffoldBackgroundColor: colorScheme.surfaceContainerLowest,
         inputDecorationTheme: InputDecorationTheme(
           filled: true,
-          fillColor: colorScheme.surfaceContainerHighest.withValues(alpha: 0.45),
+          fillColor: colorScheme.surfaceContainerHighest.withValues(
+            alpha: 0.45,
+          ),
           border: OutlineInputBorder(
             borderRadius: BorderRadius.circular(14),
             borderSide: BorderSide.none,
           ),
-          contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+          contentPadding: const EdgeInsets.symmetric(
+            horizontal: 16,
+            vertical: 14,
+          ),
         ),
         cardTheme: CardThemeData(
           elevation: 0,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(20),
-            side: BorderSide(color: colorScheme.outlineVariant.withValues(alpha: 0.6)),
+            side: BorderSide(
+              color: colorScheme.outlineVariant.withValues(alpha: 0.6),
+            ),
           ),
         ),
       ),
@@ -52,18 +59,25 @@ class CurrencyFormatterExampleApp extends StatelessWidget {
         scaffoldBackgroundColor: darkColorScheme.surfaceContainerLowest,
         inputDecorationTheme: InputDecorationTheme(
           filled: true,
-          fillColor: darkColorScheme.surfaceContainerHighest.withValues(alpha: 0.45),
+          fillColor: darkColorScheme.surfaceContainerHighest.withValues(
+            alpha: 0.45,
+          ),
           border: OutlineInputBorder(
             borderRadius: BorderRadius.circular(14),
             borderSide: BorderSide.none,
           ),
-          contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+          contentPadding: const EdgeInsets.symmetric(
+            horizontal: 16,
+            vertical: 14,
+          ),
         ),
         cardTheme: CardThemeData(
           elevation: 0,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(20),
-            side: BorderSide(color: darkColorScheme.outlineVariant.withValues(alpha: 0.4)),
+            side: BorderSide(
+              color: darkColorScheme.outlineVariant.withValues(alpha: 0.4),
+            ),
           ),
         ),
       ),
@@ -115,24 +129,23 @@ class _DemoHomePageState extends State<DemoHomePage> {
   };
 
   CurrencyFormatOptions get _options => CurrencyFormatOptions(
-        locale: _selectedLocale,
-        currencyCode: _selectedCurrency,
-        decimalDigits: _decimalDigits,
-        showPlusSign: _showPlusSign,
-        useSymbol: _useSymbol,
-        symbolOnLeft: _symbolOnLeft,
-        spaceBetweenSymbolAndAmount: _spaceBetween,
-        groupingEnabled: _groupingEnabled,
-      );
+    locale: _selectedLocale,
+    currencyCode: _selectedCurrency,
+    decimalDigits: _decimalDigits,
+    showPlusSign: _showPlusSign,
+    useSymbol: _useSymbol,
+    symbolOnLeft: _symbolOnLeft,
+    spaceBetweenSymbolAndAmount: _spaceBetween,
+    groupingEnabled: _groupingEnabled,
+  );
 
-  double get _amount => double.tryParse(_amountController.text) ?? 0;
-
-  String get _formatted => _useCompact
-      ? CurrencyFormatter.formatCompact(_amount, options: _options)
-      : CurrencyFormatter.format(_amount, options: _options);
-
-  double? get _parsedValue =>
-      CurrencyFormatter.parse(_formatted, options: _options);
+  String? get _formatted {
+    final amount = double.tryParse(_amountController.text);
+    if (amount == null || !amount.isFinite) return null;
+    return _useCompact
+        ? CurrencyFormatter.formatCompact(amount, options: _options)
+        : CurrencyFormatter.format(amount, options: _options);
+  }
 
   @override
   void dispose() {
@@ -166,7 +179,13 @@ class _DemoHomePageState extends State<DemoHomePage> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
-    final parsed = _parsedValue;
+    final formatted = _formatted;
+    final parsed = formatted == null
+        ? null
+        : CurrencyFormatter.parse(formatted, options: _options);
+    final VoidCallback? copy = formatted == null
+        ? null
+        : () => _copyToClipboard(formatted);
 
     return Scaffold(
       body: SafeArea(
@@ -179,7 +198,7 @@ class _DemoHomePageState extends State<DemoHomePage> {
               actions: [
                 IconButton(
                   tooltip: 'Copy output',
-                  onPressed: () => _copyToClipboard(_formatted),
+                  onPressed: copy,
                   icon: const Icon(Icons.copy_rounded),
                 ),
               ],
@@ -188,12 +207,12 @@ class _DemoHomePageState extends State<DemoHomePage> {
               child: Padding(
                 padding: const EdgeInsets.fromLTRB(20, 8, 20, 0),
                 child: _PreviewHero(
-                  formatted: _formatted,
+                  formatted: formatted ?? '—',
                   compact: _useCompact,
                   currency: _selectedCurrency,
                   locale: _selectedLocale,
                   parsed: parsed,
-                  onCopy: () => _copyToClipboard(_formatted),
+                  onCopy: copy,
                 ),
               ),
             ),
@@ -222,9 +241,12 @@ class _DemoHomePageState extends State<DemoHomePage> {
                     fontWeight: FontWeight.w600,
                   ),
                   textAlign: TextAlign.center,
-                  decoration: const InputDecoration(
+                  decoration: InputDecoration(
+                    errorText: formatted == null
+                        ? 'Enter a valid amount'
+                        : null,
                     hintText: 'Enter amount',
-                    prefixIcon: Icon(Icons.payments_outlined),
+                    prefixIcon: const Icon(Icons.payments_outlined),
                   ),
                   onChanged: (_) => setState(() {}),
                 ),
@@ -256,9 +278,12 @@ class _DemoHomePageState extends State<DemoHomePage> {
                       label: Text('$symbol  $code'),
                       selected: selected,
                       showCheckmark: false,
-                      onSelected: (_) => setState(() => _selectedCurrency = code),
+                      onSelected: (_) =>
+                          setState(() => _selectedCurrency = code),
                       labelStyle: TextStyle(
-                        fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
+                        fontWeight: selected
+                            ? FontWeight.w700
+                            : FontWeight.w500,
                       ),
                     );
                   },
@@ -412,7 +437,10 @@ class _DemoHomePageState extends State<DemoHomePage> {
                     );
                     final amount = double.tryParse(preset.amount) ?? 0;
                     final preview = preset.compact
-                        ? CurrencyFormatter.formatCompact(amount, options: options)
+                        ? CurrencyFormatter.formatCompact(
+                            amount,
+                            options: options,
+                          )
                         : CurrencyFormatter.format(amount, options: options);
 
                     return _PresetCard(
@@ -448,7 +476,7 @@ class _PreviewHero extends StatelessWidget {
   final String currency;
   final String locale;
   final double? parsed;
-  final VoidCallback onCopy;
+  final VoidCallback? onCopy;
 
   @override
   Widget build(BuildContext context) {
@@ -482,7 +510,10 @@ class _PreviewHero extends StatelessWidget {
           Row(
             children: [
               Container(
-                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 10,
+                  vertical: 4,
+                ),
                 decoration: BoxDecoration(
                   color: Colors.white.withValues(alpha: 0.18),
                   borderRadius: BorderRadius.circular(999),
