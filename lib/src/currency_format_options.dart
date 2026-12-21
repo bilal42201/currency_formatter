@@ -87,14 +87,14 @@ class CurrencyFormatOptions {
 
   @override
   int get hashCode => Object.hash(
-        locale,
-        currencyCode,
-        symbol,
-        decimalDigits,
-        useSymbol,
-        showPlusSign,
-        groupingEnabled,
-        symbolOnLeft,
-        spaceBetweenSymbolAndAmount,
-      );
+    locale,
+    currencyCode,
+    symbol,
+    decimalDigits,
+    useSymbol,
+    showPlusSign,
+    groupingEnabled,
+    symbolOnLeft,
+    spaceBetweenSymbolAndAmount,
+  );
 }
