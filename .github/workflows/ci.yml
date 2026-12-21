@@ -18,3 +18,9 @@ jobs:
       - run: flutter pub get
       - run: flutter analyze --no-fatal-infos lib test
       - run: flutter test --no-pub
+      - name: Install preview dependencies
+        working-directory: example
+        run: flutter pub get
+      - name: Check the currency preview
+        working-directory: example
+        run: flutter test --no-pub
